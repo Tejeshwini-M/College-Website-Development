@@ -1,0 +1,21 @@
+div.a{
+    display: inline-block;
+    border: 2px solid black;
+    color: brown;
+}
+div.a:hover{
+    color: white;
+    background-color: orange;
+    cursor: pointer;
+    top: 0;
+}
+p{
+    display: block;
+    border: 2px solid black;
+    /*text-align: right;*/
+    line-height: 1.5;
+    margin-left: 800px;
+    background-color: beige;
+    padding: 2px ;
+}
+

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden City University</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background-image: url("gce.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* Top Navigation Bar */
+        .top-navbar {
+            background-color: #ddd;
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .top-nav-item {
+            display: block;
+            float: left;
+        }
+
+        .top-nav-link {
+            text-decoration: none;
+            color: #555;
+            padding: 20px;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .top-nav-link:hover {
+            background-color: #5f3f3f;
+            color: white;
+        }
+
+        /* University Header */
+        .university-header {
+            text-align: center;
+            padding: 100px 20px 40px;
+            background-color: rgba(255, 255, 255, 0.8);
+            margin-top: 60px;
+        }
+
+        .university-name {
+            font-size: 36px;
+            color: #2a5885;
+            margin-bottom: 10px;
+        }
+
+        /* Main Navigation Bar */
+        .main-navbar {
+            background-color: #2a5885;
+            padding: 15px 0;
+            position: sticky;
+            top: 60px;
+            z-index: 999;
+        }
+
+        .main-nav-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        ul{
+            list-style: none;
+        }
+        .main-nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .main-nav-item {
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .main-nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 15px;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .main-nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #fff;
+            width: 250px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            padding: 15px 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .main-nav-item:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dropdown-item {
+            padding: 8px 20px;
+        }
+
+        .dropdown-link {
+            color: #555;
+            text-decoration: none;
+            display: block;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-link:hover {
+            color: #2a5885;
+            padding-left: 25px;
+        }
+
+        /* About Dropdown */
+        .about-dropdown {
+            position: absolute;
+            background-color: #497b27;
+            color: white;
+            padding: 15px;
+            width: 200px;
+            display: none;
+        }
+
+        .about-dropdown p {
+            margin: 10px 0;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .about-dropdown p:hover {
+            text-decoration: underline;
+        }
+
+        /* Utility Navigation */
+        .utility-nav {
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .utility-item {
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .main-nav-menu {
+                position: fixed;
+                top: 140px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 140px);
+                background-color: #2a5885;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                transition: all 0.5s ease;
+            }
+
+            .main-nav-menu.active {
+                left: 0;
+            }
+
+            .main-nav-item {
+                margin: 15px 0;
+                width: 80%;
+                text-align: center;
+            }
+
+            .dropdown-menu {
+                position: static;
+                width: 80%;
+                margin: 10px auto 0;
+                box-shadow: none;
+                border-left: 3px solid #fff;
+                display: none;
+                opacity: 1;
+                visibility: visible;
+                background-color: rgba(0, 0, 0, 0.1);
+            }
+
+            .main-nav-item:hover .dropdown-menu {
+                display: block;
+            }
+
+            .dropdown-link {
+                color: #fff;
+            }
+
+            .dropdown-link:hover {
+                color: #fff;
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+
+            .utility-nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <ul class="top-navbar">
+        <li class="top-nav-item"><a href="#home" class="top-nav-link">Home</a></li>
+       
+        <li class="top-nav-item"><a href="Courses.html" target="_blank" class="top-nav-link">Courses</a></li>
+        <li class="top-nav-item"><a href="Achievements.html"  class="top-nav-link">Achievements</a></li>
+        <li class="top-nav-item"><a href="scholarship.html" target="_blank" class="top-nav-link">Scholarship</a></li>
+        <li class="top-nav-item"><a href="about us.html" target="_blank" class="top-nav-link">About us</a></li>
+    </ul>
+
+    <!-- University Header -->
+    <header class="university-header">
+        <h1 class="university-name">Garden City University</h1>
+        <p style="color: brown;"><b>Emphasis On Life</p></b>
+    </header>
+
+    <!-- Main Navigation Bar -->
+    <nav class="main-navbar">
+        <div class="main-nav-container">
+            <div class="menu-toggle">☰</div>
+            <ul class="main-nav-menu">
+                <li class="main-nav-item">
+                    <a href="#" class="main-nav-link">Campus Life</a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Student Life</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Coursera@GCU</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">News & Events</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Library</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Transportation</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Student Support Cell</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Student Clubs</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Calender Of Events</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Accomadation</a></li>
+                    </ul>
+                </li>
+                <li class="main-nav-item">
+                    <a href="#" class="main-nav-link">Beyond Academics</a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Innovation Concepts</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Incubation Centre</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Consultancy Concept</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Entrepreneurship Concept</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Events Concept</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Extension Activities</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">IPR Cell</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Committees</a></li>
+                    </ul>
+                </li>
+                <li class="main-nav-item">
+                    <a href="#" class="main-nav-link">Placements</a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Placement Process</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Placement Reports</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Recruiters</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Placement Assistance</a></li>                        
+                    </ul>
+                </li>
+                <li class="main-nav-item">
+                    <a href="#" class="main-nav-link">Schools</a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Commerce and Management</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Science</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Media Studies</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Computational Sciences and IT</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Social Sciences</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Health Science</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Indian and Foriegn Languages</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Professional Studies</a></li>
+                        <li class="dropdown-item"><a href="#" class="dropdown-link">Dr. A.P.J Abdul Kalam School of Engineering</a></li>                        
+                    </ul>
+            </ul>
+
+            <div class="utility-nav">
+                <div class="utility-item">Search</div>
+                <div class="utility-item search-box">
+                    <input type="text" placeholder="Search">
+                </div>
+               
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        // Toggle mobile menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.main-nav-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+            // About dropdown toggle
+            const aboutLink = document.getElementById('aboutLink');
+            const aboutDropdown = document.getElementById('aboutDropdown');
+            
+            aboutLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                aboutDropdown.style.display = aboutDropdown.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('#aboutLink') ){
+                    aboutDropdown.style.display = 'none';
+                }
+                
+                if (window.innerWidth <= 992) {
+                    if (!e.target.closest('.main-nav-container') && navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                    }
+                }
+            });
+            
+            // For mobile, toggle dropdown on click
+            if (window.innerWidth <= 992) {
+                const navItems = document.querySelectorAll('.main-nav-item');
+                
+                navItems.forEach(item => {
+                    const link = item.querySelector('.main-nav-link');
+                    
+                    if (link) {
+                        link.addEventListener('click', function(e) {
+                            if (this.nextElementSibling) {
+                                e.preventDefault();
+                                this.nextElementSibling.classList.toggle('active');
+                            }
+                        });
+                    }
+                });
+            }
+            
+            // Your existing function
+            function func() {
+                console.log("function is clicked");
+            }
+        });
+    </script>
+</body>
+</html>

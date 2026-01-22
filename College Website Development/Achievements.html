@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Achievements with Unique Transitions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .section-title.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title h1 {
+            font-size: 2.5rem;
+            color: #2a5885;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .achievement-boxes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .achievement-box {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+
+        /* Different entrance animations for each box */
+        .commerce-box {
+            transform: translateX(-50px);
+        }
+        .engineering-box {
+            transform: translateY(50px);
+        }
+        .medical-box {
+            transform: translateX(50px);
+        }
+
+        .achievement-box.animate {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        .box-header {
+            background-color: #2a5885;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .box-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .box-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .achievement-list {
+            padding: 20px;
+        }
+
+        /* Unique transition effects for each list */
+        /* Commerce - Slide up with fade */
+        .commerce-list .achievement-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease;
+            transition-delay: calc(var(--i) * 0.1s);
+        }
+
+        /* Engineering - Bounce in */
+        .engineering-list .achievement-item {
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transition-delay: calc(var(--i) * 0.1s);
+        }
+
+        /* Medical - Flip in */
+        .medical-list .achievement-item {
+            opacity: 0;
+            transform: rotateX(90deg);
+            transform-origin: top;
+            transition: all 0.6s ease;
+            transition-delay: calc(var(--i) * 0.1s);
+        }
+
+        .achievement-item.animate {
+            opacity: 1;
+            transform: translateY(0) scale(1) rotateX(0);
+        }
+
+        .achievement-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .achievement-item:last-child {
+            border-bottom: none;
+        }
+
+        .achievement-item h3 {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .achievement-item p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .company-name {
+            font-weight: bold;
+            color: #2a5885;
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #ddd;
+            margin: 15px 0;
+            opacity: 0;
+            transition: opacity 0.4s ease 0.2s;
+        }
+
+        .divider.animate {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .achievement-boxes {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .achievement-box {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="section-title">
+            <h1>Students shortlisted for</h1>
+            <p>Top companies and organizations</p>
+        </div>
+
+        <div class="achievement-boxes">
+            <!-- Commerce Box -->
+            <div class="achievement-box commerce-box">
+                <div class="box-header">
+                    <h2>Commerce</h2>
+                    <p>Outstanding placements</p>
+                </div>
+                <div class="achievement-list commerce-list">
+                    <div class="achievement-item" style="--i: 0">
+                        <h3>Patan Mansoor</h3>
+                        <p>Master of Business Administration</p>
+                        <div class="company-name">ANAROCK PROPERTY CONSULTANTS</div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="achievement-item" style="--i: 1">
+                        <h3>Katakam Vijay Bhargav</h3>
+                        <p>Master of Business Administration</p>
+                        <div class="company-name">DSV AIR & SEA PVT.LTD.</div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="achievement-item" style="--i: 2">
+                        <h3>Prajwal U</h3>
+                        <p>Master of Business Administration</p>
+                        <div class="company-name">KPMG Global Services</div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="achievement-item" style="--i: 3">
+                        <h3>Merlin Saji</h3>
+                        <p>Master of Business Administration</p>
+                        <div class="company-name">Deloitte Consulting</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Engineering Box -->
+            <div class="achievement-box engineering-box">
+                <div class="box-header">
+                    <h2>Engineering</h2>
+                    <p>Technical excellence</p>
+                </div>
+                <div class="achievement-list engineering-list">
+                    <div class="achievement-item" style="--i: 0">
+                        <h3>Rahul Sharma</h3>
+                        <p>Bachelor of Technology</p>
+                        <div class="company-name">Microsoft India</div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="achievement-item" style="--i: 1">
+                        <h3>Priya Patel</h3>
+                        <p>Master of Technology</p>
+                        <div class="company-name">Google Research</div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="achievement-item" style="--i: 2">
+                        <h3>Arjun Kumar</h3>
+                        <p>Bachelor of Engineering</p>
+                        <div class="company-name">Tesla Motors</div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="achievement-item" style="--i: 3">
+                        <h3>Neha Gupta</h3>
+                        <p>Bachelor of Computer Science</p>
+                        <div class="company-name">Amazon Web Services</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medical Box -->
+            <div class="achievement-box medical-box">
+                <div class="box-header">
+                    <h2>Medical</h2>
+                    <p>Healthcare achievements</p>
+                </div>
+                <div class="achievement-list medical-list">
+                    <div class="achievement-item" style="--i: 0">
+                        <h3>Dr. Ananya Singh</h3>
+                        <p>Bachelor of Medicine</p>
+                        <div class="company-name">Apollo Hospitals</div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="achievement-item" style="--i: 1">
+                        <h3>Dr. Vikram Joshi</h3>
+                        <p>Master of Surgery</p>
+                        <div class="company-name">AIIMS New Delhi</div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="achievement-item" style="--i: 2">
+                        <h3>Dr. Sneha Reddy</h3>
+                        <p>Bachelor of Dental Surgery</p>
+                        <div class="company-name">Fortis Healthcare</div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="achievement-item" style="--i: 3">
+                        <h3>Dr. Aditya Verma</h3>
+                        <p>Doctor of Medicine</p>
+                        <div class="company-name">Mayo Clinic</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate section title
+            const sectionTitle = document.querySelector('.section-title');
+            setTimeout(() => {
+                sectionTitle.classList.add('animate');
+            }, 300);
+
+            // Set up Intersection Observers
+            const boxObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                        
+                        // Animate items within this box after a delay
+                        setTimeout(() => {
+                            const items = entry.target.querySelectorAll('.achievement-item');
+                            const dividers = entry.target.querySelectorAll('.divider');
+                            
+                            items.forEach(item => {
+                                item.classList.add('animate');
+                            });
+                            
+                            dividers.forEach(divider => {
+                                divider.classList.add('animate');
+                            });
+                        }, 200);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // Observe all boxes
+            document.querySelectorAll('.achievement-box').forEach(box => {
+                boxObserver.observe(box);
+            });
+
+            // Different entrance delays for boxes
+            document.querySelector('.commerce-box').style.transitionDelay = '0s';
+            document.querySelector('.engineering-box').style.transitionDelay = '0.2s';
+            document.querySelector('.medical-box').style.transitionDelay = '0.4s';
+        });
+
+        // Re-animate when resizing (for mobile/desktop switches)
+        window.addEventListener('resize', function() {
+            document.querySelectorAll('.achievement-box').forEach(box => {
+                if (box.getBoundingClientRect().top < window.innerHeight * 0.8) {
+                    box.classList.add('animate');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

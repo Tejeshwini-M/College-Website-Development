@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programmes - Garden City University</title>
+    <style>
+         /* Add this CSS for programme list transitions */
+         .programme-list {
+            padding: 20px;
+            overflow: hidden; /* Ensures smooth animation */
+        }
+    
+        .programme-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1rem;
+            transform: translateX(-20px); /* Start position for animation */
+            opacity: 0; /* Start invisible */
+            transition: all 0.3s ease;
+            transition-delay: calc(var(--i) * 0.02s); /* Staggered delay */
+        }
+    
+        .category.active .programme-item {
+            transform: translateX(0); /* End position */
+            opacity: 1; /* Fully visible */
+        }
+    
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #2a5885;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .programme-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            margin: 0 10px;
+            background-color: #e9ecef;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background-color: #d1d7dc;
+        }
+
+        .tab-btn.active {
+            background-color: #2a5885;
+            color: white;
+        }
+
+        .programme-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .programme-content.active {
+            display: block;
+        }
+
+        .programme-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .category {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-header {
+            background-color: #2a5885;
+            color: white;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .programme-list {
+            padding: 20px;
+        }
+
+        .programme-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1rem;
+        }
+
+        .programme-item:last-child {
+            border-bottom: none;
+        }
+
+        .highlight {
+            color: #2a5885;
+            font-weight: 600;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .programme-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tab-btn {
+                margin: 5px 0;
+                width: 80%;
+            }
+
+            .programme-categories {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Academic Programmes</h1>
+            <p>Explore our wide range of undergraduate, postgraduate and doctoral programmes</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="programme-tabs">
+            <button class="tab-btn active" data-tab="ug">UG Programmes</button>
+            <button class="tab-btn" data-tab="pg">PG Programmes</button>
+            <button class="tab-btn" data-tab="doctoral">Doctoral Programmes</button>
+        </div>
+
+        <!-- UG Programmes Content -->
+        <div id="ug" class="programme-content active">
+            <div class="programme-categories">
+                <!-- Commerce and Management -->
+                <div class="category">
+                    <div class="category-header">Commerce and Management</div>
+                    <div class="programme-list">
+                        <div class="programme-item">B.Com - Bachelor of Commerce</div>
+                        <div class="programme-item">B.Com in Computer Application</div>
+                        <div class="programme-item">B.Com in International Accounting & Finance</div>
+                        <div class="programme-item highlight">Association with ACCA (UK)</div>
+                        <div class="programme-item">BBA - Bachelor of Business Administration</div>
+                        <div class="programme-item">BBA in Business Analytics</div>
+                        <div class="programme-item">BBA with Aviation Management</div>
+                        <div class="programme-item">BBA Tourism</div>
+                        <div class="programme-item">B.Com Tourism</div>
+                    </div>
+                </div>
+
+                <!-- Science -->
+                <div class="category">
+                    <div class="category-header">Science</div>
+                    <div class="programme-list">
+                        <div class="programme-item">B.Sc. in Biotechnology, Biochemistry, Genetics</div>
+                        <div class="programme-item">B.Sc. in Bioinformatics, Statistics, Data Science</div>
+                        <div class="programme-item">B.Sc. in Forensic Sciences, Chemistry & Genetics</div>
+                        <div class="programme-item">B.Sc. Food Science and Technology, Biochemistry</div>
+                        <div class="programme-item">B.Sc. Microbiology</div>
+                    </div>
+                </div>
+
+                <!-- Computational Science & IT -->
+                <div class="category">
+                    <div class="category-header">Computational Science & IT</div>
+                    <div class="programme-list">
+                        <div class="programme-item">Bachelor of Computer Applications</div>
+                        <div class="programme-item">B.Sc. Data Science & Cyber Security</div>
+                        <div class="programme-item">B.Sc. IT with Computer Application</div>
+                    </div>
+                </div>
+
+                <!-- Social Sciences -->
+                <div class="category">
+                    <div class="category-header">Social Sciences</div>
+                    <div class="programme-list">
+                        <div class="programme-item">Bachelor of Science Psychology</div>
+                    </div>
+                </div>
+
+                <!-- Media Studies -->
+                <div class="category">
+                    <div class="category-header">Media Studies</div>
+                    <div class="programme-list">
+                        <div class="programme-item">B.Sc. Visual Communication</div>
+                    </div>
+                </div>
+
+                <!-- Health Science -->
+                <div class="category">
+                    <div class="category-header">Health Science</div>
+                    <div class="programme-list">
+                        <div class="programme-item">Bachelor of Physiotherapy</div>
+                    </div>
+                </div>
+
+                <!-- Indian and Foreign Languages -->
+                <div class="category">
+                    <div class="category-header">Indian and Foreign Languages</div>
+                    <div class="programme-list">
+                        <div class="programme-item">B.A English with Comparative Literature</div>
+                        <div class="programme-item">B.A English with Computational Linguistics</div>
+                    </div>
+                </div>
+
+                <!-- Professional Studies -->
+                <div class="category">
+                    <div class="category-header">Professional Studies</div>
+                    <div class="programme-list">
+                        <div class="programme-item">BSc Fashion & Apparel Design</div>
+                    </div>
+                </div>
+
+                <!-- Engineering -->
+                <div class="category">
+                    <div class="category-header">Engineering</div>
+                    <div class="programme-list">
+                        <div class="programme-item">B.Tech in Robotic Engineering</div>
+                        <div class="programme-item">BE. Computer Science</div>
+                        <div class="programme-item">BE. Information Science</div>
+                        <div class="programme-item">B.Tech Information Technology</div>
+                        <div class="programme-item">B.Tech in Computer Science</div>      
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PG Programmes Content -->
+        <div id="pg" class="programme-content">
+            <div class="programme-categories">
+                <!-- Sample PG Programmes - you can add actual content here -->
+                <div class="category">
+                    <div class="category-header">Business & Management</div>
+                    <div class="programme-list">
+                        <div class="programme-item">MBA - Master of Business Administration</div>
+                        <div class="programme-item">M.Com - Master of Commerce</div>
+                    </div>
+                </div>
+                <div class="category">
+                    <div class="category-header">Science & Technology</div>
+                    <div class="programme-list">
+                        <div class="programme-item">M.Sc. Computer Science</div>
+                        <div class="programme-item">M.Sc. Biotechnology</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctoral Programmes Content -->
+        <div id="doctoral" class="programme-content">
+            <div class="programme-categories">
+                <!-- Sample Doctoral Programmes - you can add actual content here -->
+                <div class="category">
+                    <div class="category-header">Doctoral Programmes</div>
+                    <div class="programme-list">
+                        <div class="programme-item">Ph.D. in Management</div>
+                        <div class="programme-item">Ph.D. in Computer Science</div>
+                        <div class="programme-item">Ph.D. in Biotechnology</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const programmeContents = document.querySelectorAll('.programme-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons and contents
+                    tabBtns.forEach(btn => btn.classList.remove('active'));
+                    programmeContents.forEach(content => content.classList.remove('active'));
+
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    // Show corresponding content
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // Initialize with UG Programmes visible
+            document.querySelector('.tab-btn[data-tab="ug"]').click();
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+                // Add index as CSS variable to each item for staggered animation
+                document.querySelectorAll('.programme-item').forEach((item, index) => {
+                    item.style.setProperty('--i', index);
+                });
+    
+                // Intersection Observer to trigger animations when category is visible
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                        }
+                    });
+                }, { threshold: 0.1 });
+    
+                // Observe all categories
+                document.querySelectorAll('.category').forEach(category => {
+                    observer.observe(category);
+                });
+            });
+    </script>
+
+       
+</body>
+</html>

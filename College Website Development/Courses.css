@@ -1,0 +1,18 @@
+ul{
+    list-style-type: square;
+}
+li{
+    font-size: 40px;
+    color: rgb(13, 65, 254);
+}
+::marker{
+    color: rgb(255, 0, 230);
+    font-size: 30px;
+}
+h1{
+    text-decoration: red underline;
+}
+img{
+    width: 50%;
+    margin-left: 350px;
+}

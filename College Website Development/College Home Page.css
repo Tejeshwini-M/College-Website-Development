@@ -1,0 +1,41 @@
+body{
+    margin: 0;
+    background-image: url("GCU.png");
+    background-repeat:no-repeat;
+    background-size: cover;
+}
+ul{
+    background-color: #ddd;
+   list-style-type: none;
+   padding: 0;
+   margin: 0;
+   position: fixed;
+   width: 100%;
+   top: 0;
+   overflow: hidden;
+}
+li{
+    display: block;
+    float: left;
+   /* width: 100px;*/
+    padding:20px;
+}
+li a{
+    text-decoration: none;
+    color: #555;
+    padding:20px;
+}
+li a:hover{
+    background-color: #5f3f3f;
+    color: white;
+}
+p{
+    width: 500px;
+    font-size: 30px;
+}
+h1{
+    margin-top: 60px;
+}
+div.ho{
+    background-color: #497b27;
+}

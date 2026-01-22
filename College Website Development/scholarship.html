@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scholarships - Garden City University</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      color: #222;
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1122cc;
+      margin-bottom: 30px;
+      font-size: 2.5rem;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: #fff;
+      border-left: 5px solid #0aad60;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card h3 {
+      color: #d63384;
+      margin-bottom: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .card p {
+      margin-bottom: 15px;
+      line-height: 1.5;
+      transition: transform 0.3s ease;
+    }
+
+    .image-container {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 15px 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      background-color: #f0f0f0;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.5s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) !important;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15) !important;
+    }
+
+    .card:hover h3 {
+      transform: translateX(5px);
+      color: #b52d6d;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+      filter: brightness(1.05);
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #0aad60, #4caf50);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .quick-facts {
+      margin-top: auto;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.4s ease-out;
+      background-color: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .quick-facts-content {
+      padding: 15px;
+    }
+
+    .quick-facts h4 {
+      margin-top: 0;
+      color: #1122cc;
+      display: flex;
+      align-items: center;
+    }
+
+    .quick-facts h4::before {
+      content: "ⓘ";
+      margin-right: 8px;
+      font-size: 1.2em;
+    }
+
+    .quick-facts ul {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    .quick-facts li {
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .quick-facts li::before {
+      content: "•";
+      color: #0aad60;
+      font-weight: bold;
+      position: absolute;
+      left: -15px;
+    }
+
+    .card:hover .quick-facts {
+      max-height: 300px;
+    }
+
+    .apply-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #1122cc;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      text-align: center;
+      font-weight: bold;
+      width: 100%;
+    }
+
+    .apply-btn:hover {
+      background-color: #0a0f7a;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Color coding for different scholarship types */
+    .card[data-type="merit"] { border-left-color: #4caf50; }
+    .card[data-type="need"] { border-left-color: #ff9800; }
+    .card[data-type="sports"] { border-left-color: #2196f3; }
+    .card[data-type="scst"] { border-left-color: #9c27b0; }
+    .card[data-type="disability"] { border-left-color: #e91e63; }
+    .card[data-type="govt"] { border-left-color: #3f51b5; }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 8px;
+      background-color: #e9ecef;
+      border-radius: 4px;
+      font-size: 0.8em;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Scholarships Offered at Garden City University</h1>
+
+  <div class="container" id="scholarshipContainer">
+    <div class="card" data-type="merit">
+      <h3>GCUS Merit Scholarships</h3>
+      <p>Awarded based on academic excellence. Recognizes high-achieving students entering undergraduate and postgraduate programs.</p>
+      
+      <div class="tags">
+        <span class="tag">Academic Excellence</span>
+        <span class="tag">Tuition Waiver</span>
+        <span class="tag">Automatic Consideration</span>
+      </div>
+      
+      <div class="image-container">
+        <img src="https://www.smarterselect.com/hs-fs/hubfs/Criteria-for-Merit-Based-Scholarships-Internal-Image-22-Jan-2024.jpg?quality=high&width=1080&height=567&name=Criteria-for-Merit-Based-Scholarships-Internal-Image-22-Jan-2024.jpg" alt="Merit Scholarship">
+      </div>
+      
+      <div class="quick-facts">
+        <div class="quick-facts-content">
+          <h4>Quick Facts</h4>
+          <ul>
+            <li><strong>Eligibility:</strong> 90%+ in previous exams</li>
+            <li><strong>Benefits:</strong> Up to 100% tuition fee waiver</li>
+            <li><strong>Deadline:</strong> June 30, 2025</li>
+            <li><strong>Renewable:</strong> Yes, with maintained GPA</li>
+          </ul>
+        </div>
+      </div>
+      
+      <button class="apply-btn">Check Eligibility</button>
+    </div>
+    
+    <div class="card" data-type="need">
+      <h3>GCUS Need-Based Scholarships</h3>
+      <p>For students from economically disadvantaged backgrounds to support uninterrupted education.</p>
+      
+      <div class="tags">
+        <span class="tag">Financial Aid</span>
+        <span class="tag">Income-Based</span>
+        <span class="tag">Application Required</span>
+      </div>
+      
+      <div class="image-container">
+        <img src="https://www.smarterselect.com/hs-fs/hubfs/Blog/Benefits-of-Need-Based-Scholarships-Internal-Image-29-Jan-2024.jpg?quality=high&width=1080&height=567&name=Benefits-of-Need-Based-Scholarships-Internal-Image-29-Jan-2024.jpg" alt="Need-Based Scholarship">
+      </div>
+      
+      <div class="quick-facts">
+        <div class="quick-facts-content">
+          <h4>Quick Facts</h4>
+          <ul>
+            <li><strong>Eligibility:</strong> Family income below ₹5L/year</li>
+            <li><strong>Benefits:</strong> 50-100% tuition + stipend</li>
+            <li><strong>Documents:</strong> Income proof required</li>
+            <li><strong>Priority:</strong> First-generation students</li>
+          </ul>
+        </div>
+      </div>
+      
+      <button class="apply-btn">Apply Now</button>
+    </div>
+    
+    <div class="card" data-type="sports">
+      <h3>Sports Scholarships</h3>
+      <p>Given to outstanding athletes representing the university in major sporting events.</p>
+      
+      <div class="tags">
+        <span class="tag">Athletic</span>
+        <span class="tag">Performance-Based</span>
+        <span class="tag">Trial Required</span>
+      </div>
+      
+      <div class="image-container">
+        <img src="https://www.edumate.tv/wp-content/uploads/2020/06/Return_of_Sports-min.jpg" alt="Sports Scholarship">
+      </div>
+      
+      <div class="quick-facts">
+        <div class="quick-facts-content">
+          <h4>Quick Facts</h4>
+          <ul>
+            <li><strong>Eligibility:</strong> State/National level</li>
+            <li><strong>Benefits:</strong> 25-75% tuition waiver</li>
+            <li><strong>Selection:</strong> Sports trial performance</li>
+            <li><strong>Commitment:</strong> Must join university team</li>
+          </ul>
+        </div>
+      </div>
+      
+      <button class="apply-btn">Schedule Trial</button>
+    </div>
+    
+    <div class="card" data-type="scst">
+      <h3>SC/ST Scholarships</h3>
+      <p>Offered under government schemes for students in Scheduled Castes and Scheduled Tribes categories.</p>
+      
+      <div class="tags">
+        <span class="tag">Government</span>
+        <span class="tag">Caste-Based</span>
+        <span class="tag">Full Support</span>
+      </div>
+      
+      <div class="image-container">
+        <img src="https://www.srmasc.ac.in/wp-content/uploads/2022/01/SCST-CELL-LOGO-NEW-15-copy.png" alt="SC/ST Scholarship">
+      </div>
+      
+      <div class="quick-facts">
+        <div class="quick-facts-content">
+          <h4>Quick Facts</h4>
+          <ul>
+            <li><strong>Eligibility:</strong> Valid caste certificate</li>
+            <li><strong>Benefits:</strong> Full tuition + hostel</li>
+            <li><strong>Application:</strong> National Portal</li>
+            <li><strong>Additional:</strong> Book allowance</li>
+          </ul>
+        </div>
+      </div>
+      
+      <button class="apply-btn">Get Application Guide</button>
+    </div>
+    
+    <div class="card" data-type="disability">
+      <h3>Scholarships for Differently Abled Students</h3>
+      <p>Designed to support students with disabilities in their educational pursuits.</p>
+      
+      <div class="tags">
+        <span class="tag">Accessibility</span>
+        <span class="tag">Special Support</span>
+        <span class="tag">Full Waiver</span>
+      </div>
+      
+      <div class="image-container">
+        <img src="https://deepalaya.org/wp-content/uploads/2022/12/deepalaya-sambhav-project-for-differently-abled-kids-1-1-1-2.png" alt="Differently Abled Scholarship">
+      </div>
+      
+      <div class="quick-facts">
+        <div class="quick-facts-content">
+          <h4>Quick Facts</h4>
+          <ul>
+            <li><strong>Eligibility:</strong> 40%+ disability</li>
+            <li><strong>Benefits:</strong> Full tuition + assistance</li>
+            <li><strong>Documents:</strong> Medical certificate</li>
+            <li><strong>Facilities:</strong> Special accommodations</li>
+          </ul>
+        </div>
+      </div>
+      
+      <button class="apply-btn">Request Assistance</button>
+    </div>
+    
+    <div class="card" data-type="govt">
+      <h3>Govt. of India & State Govt. Scholarships</h3>
+      <p>Includes Post Matric Scheme and other govt-funded scholarships for SC/ST/OBC students.</p>
+      
+      <div class="tags">
+        <span class="tag">Central Govt.</span>
+        <span class="tag">State Govt.</span>
+        <span class="tag">Multiple Schemes</span>
+      </div>
+      
+      <div class="image-container">
+        <img src="SSP.png" alt="Government Scholarship">
+      </div>
+      
+      <div class="quick-facts">
+        <div class="quick-facts-content">
+          <h4>Quick Facts</h4>
+          <ul>
+            <li><strong>Eligibility:</strong> Varies by scheme</li>
+            <li><strong>Benefits:</strong> As per government norms</li>
+            <li><strong>Application:</strong> Respective portals</li>
+            <li><strong>Support:</strong> University guidance</li>
+          </ul>
+        </div>
+      </div>
+      
+      <button class="apply-btn">Explore Schemes</button>
+    </div>
+  </div>
+
+  <script>
+    // Animate cards on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.card');
+      
+      // Make cards appear one after another with a slight delay
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.classList.add('visible');
+        }, 150 * index);
+      });
+      
+      // Make quick facts stay open when clicked
+      cards.forEach(card => {
+        const quickFacts = card.querySelector('.quick-facts');
+        quickFacts.addEventListener('click', (e) => {
+          e.stopPropagation();
+        });
+        
+        card.addEventListener('click', () => {
+          quickFacts.style.maxHeight = quickFacts.style.maxHeight === '300px' ? '0' : '300px';
+        });
+      });
+      
+      // Apply button effects
+      const applyButtons = document.querySelectorAll('.apply-btn');
+      applyButtons.forEach(button => {
+        button.addEventListener('mouseenter', () => {
+          button.style.transform = 'translateY(-3px)';
+        });
+        button.addEventListener('mouseleave', () => {
+          button.style.transform = 'translateY(0)';
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
